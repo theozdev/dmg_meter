@@ -1,0 +1,39 @@
+# Build outputs and locally installed tooling
+**/bin/
+**/obj/
+/.build/
+/.dotnet/
+/artifacts/
+/publish/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage.*
+
+# Editor and machine-specific settings
+.vs/
+.vscode/
+.idea/
+.codex/
+.agents/
+*.user
+*.suo
+*.sln.docstates
+
+# Private combat logs and local diagnostics
+*.txt
+!src/DamageMeter.App/Assets/Fonts/OFL.txt
+*.log
+*.dmp
+*.tmp
+*.bak
+*.orig
+.env
+.env.*
+!.env.example
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

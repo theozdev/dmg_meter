@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/DamageMeter.App/MeterPreferences.cs" Link="App/MeterPreferences.cs" />
+    <Compile Include="../../src/DamageMeter.App/RightHoldGesture.cs" Link="App/RightHoldGesture.cs" />
+    <Compile Include="../../src/DamageMeter.App/LiveCombatDisplay.cs" Link="App/LiveCombatDisplay.cs" />
+    <Compile Include="../../src/DamageMeter.App/EveClientDiscovery.cs" Link="App/EveClientDiscovery.cs" />
+    <Compile Include="../../src/DamageMeter.App/MeterVisibility.cs" Link="App/MeterVisibility.cs" />
+    <Compile Include="../../src/DamageMeter.App/LiveMeterViewModel.cs" Link="App/LiveMeterViewModel.cs" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <ProjectReference Include="../../src/DamageMeter.Core/DamageMeter.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Fixtures/ReplayLogs/*.txt" Link="ReplayLogs/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" TargetPath="ReplayLogs/%(Filename)%(Extension)" />
+    <None Update="Fixtures/Neutralization/*.txt" CopyToOutputDirectory="PreserveNewest" TargetPath="Neutralization/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,76 @@
+<Window x:Class="DamageMeter.App.MeterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DamageMeter.App"
+        Title="Damage Meter" Width="92" Height="160" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        FontFamily="./Assets/Fonts/#Saira" FontStretch="Condensed" FontWeight="Medium" Foreground="#E5ECEE"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        MouseLeftButtonDown="OnMeterMouseLeftButtonDown">
+    <Window.Resources>
+        <local:HitColorConverter x:Key="HitColor" />
+        <DropShadowEffect x:Key="TextShadow" Color="Black" BlurRadius="4" ShadowDepth="0" Opacity="0.95" />
+        <Style x:Key="MeterValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17" /><Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#EEF3F1" /><Setter Property="Effect" Value="{StaticResource TextShadow}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="NeutCalibration" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="8" /><Setter Property="Foreground" Value="#B8C6C3" />
+            <Setter Property="Effect" Value="{StaticResource TextShadow}" /><Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+    <Grid Background="Transparent">
+        <Grid.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Settings" Click="OnSettingsClick" />
+                <MenuItem Header="Hide meter" Click="OnHideClick" />
+            </ContextMenu>
+        </Grid.ContextMenu>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="24" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+
+        <Viewbox Grid.Column="0" Grid.Row="0" StretchDirection="DownOnly" Stretch="Uniform" ToolTip="{Binding OutgoingHitTooltip}">
+            <TextBlock Text="{Binding OutgoingHit}" Style="{StaticResource MeterValue}">
+                <TextBlock.Foreground>
+                    <MultiBinding Converter="{StaticResource HitColor}">
+                        <Binding Path="OutgoingHitLevel" /><Binding Path="OutgoingHitActive" />
+                        <Binding Path="OutgoingHitIsMiss" /><Binding Path="OutgoingHitCalibrating" />
+                    </MultiBinding>
+                </TextBlock.Foreground>
+            </TextBlock>
+        </Viewbox>
+        <Grid Grid.Column="0" Grid.Row="1" ToolTip="{Binding OutgoingHitTooltip}">
+            <local:SegmentedMeter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                  HasValue="{Binding OutgoingHitActive}" IsCalibrating="{Binding OutgoingHitCalibrating}"
+                                  Level="{Binding OutgoingDpsLevel}" Revision="{Binding OutgoingHitRevision}" />
+            <TextBlock Text="{Binding OutgoingHitCalibration}" FontSize="10" Foreground="#B8C6C3" Effect="{StaticResource TextShadow}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+
+        <Viewbox Grid.Column="1" Grid.Row="0" StretchDirection="DownOnly" Stretch="Uniform"
+                 ToolTip="Outgoing neutralization; this is the GJ recorded in the log.">
+            <TextBlock Text="{Binding OutgoingNeut}" Style="{StaticResource MeterValue}" />
+        </Viewbox>
+        <Grid Grid.Column="1" Grid.Row="1" ToolTip="Outgoing neutralization compared with recent outgoing amounts.">
+            <local:SegmentedMeter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                  HasValue="{Binding OutgoingNeutActive}" IsCalibrating="{Binding OutgoingNeutCalibrating}"
+                                  Level="{Binding OutgoingNeutLevel}" Revision="{Binding OutgoingNeutRevision}" />
+            <TextBlock Text="{Binding OutgoingNeutCalibration}" Style="{StaticResource NeutCalibration}" />
+        </Grid>
+
+        <Viewbox Grid.Column="2" Grid.Row="0" StretchDirection="DownOnly" Stretch="Uniform"
+                 ToolTip="Incoming neutralization; this is the GJ recorded in the log.">
+            <TextBlock Text="{Binding IncomingNeut}" Style="{StaticResource MeterValue}" />
+        </Viewbox>
+        <Grid Grid.Column="2" Grid.Row="1" ToolTip="Incoming neutralization compared with recent incoming amounts.">
+            <local:SegmentedMeter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                  HasValue="{Binding IncomingNeutActive}" IsCalibrating="{Binding IncomingNeutCalibrating}"
+                                  Level="{Binding IncomingNeutLevel}" Revision="{Binding IncomingNeutRevision}" />
+            <TextBlock Text="{Binding IncomingNeutCalibration}" Style="{StaticResource NeutCalibration}" />
+        </Grid>
+        <Border x:Name="MoveIndicator" Grid.RowSpan="2" Grid.ColumnSpan="3" BorderBrush="#B5DCE1"
+                BorderThickness="1" IsHitTestVisible="False" Visibility="Collapsed" />
+    </Grid>
+</Window>

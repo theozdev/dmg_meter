@@ -1,0 +1,109 @@
+<Window x:Class="DamageMeter.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Damage Meter Settings" Width="340" Height="280" MinWidth="320" MinHeight="265"
+        WindowStartupLocation="CenterScreen" Background="#293B43" Foreground="#E5ECEE"
+        FontFamily="./Assets/Fonts/#Saira" FontStretch="Condensed" FontWeight="Medium"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted" Color="#9AAFB2" />
+        <Style x:Key="ActivityDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="5" /><Setter Property="Height" Value="5" />
+            <Setter Property="Fill" Value="#75868A" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsWatching}" Value="True"><Setter Property="Fill" Value="#7FCBB4" /></DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="#E0EAEB" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#DCE8E8" />
+            <Setter Property="Background" Value="#1B2B31" />
+            <Setter Property="BorderBrush" Value="#61757A" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="MinHeight" Value="27" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="#1B2B31" BorderBrush="#61757A" BorderThickness="1" />
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Margin="8,0,24,0" IsHitTestVisible="False" VerticalAlignment="Center"
+                                              Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" />
+                            <Path Data="M 0 0 L 4 4 L 8 0" Stroke="#9EB4B8" StrokeThickness="1"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,9,0" IsHitTestVisible="False" />
+                            <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                                <Border Background="#1B2B31" BorderBrush="#61757A" BorderThickness="1"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer MaxHeight="240" CanContentScroll="True"><ItemsPresenter /></ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#DCE8E8" /><Setter Property="Background" Value="#354A51" />
+            <Setter Property="BorderBrush" Value="#61757A" /><Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12,4" /><Setter Property="FontSize" Value="11" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ButtonBorder" Property="Background" Value="#456068" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="14,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+            <RowDefinition Height="*" /><RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="CHARACTER" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource Muted}" Margin="0,0,0,4" />
+        <Grid Grid.Row="1">
+            <ComboBox ItemsSource="{Binding Characters}" SelectedItem="{Binding SelectedCharacter, Mode=TwoWay}"
+                      ToolTip="Choose the character whose newest game log should be followed." />
+            <TextBlock Text="Select a character" Foreground="#788F93" IsHitTestVisible="False" Margin="8,0,0,0" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedCharacter}" Value="{x:Null}"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,7,0,0" ToolTip="{Binding SourcePath}">
+            <Ellipse Style="{StaticResource ActivityDot}" Margin="0,0,6,0" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding Status}" Foreground="{StaticResource Muted}" FontSize="11" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <StackPanel Grid.Row="3" VerticalAlignment="Bottom" Margin="0,8,0,9">
+            <TextBlock Text="Meter appears when the selected EVE client is active.&#x0a;Locked: hold right-click to move.&#x0a;Right-click over the meter is reserved.&#x0a;Unlocked: drag with left-click." Foreground="{StaticResource Muted}"
+                       FontSize="11" TextWrapping="Wrap" />
+            <TextBlock x:Name="SettingsNotice" Foreground="#E5B898" FontSize="10" TextWrapping="Wrap" Visibility="Collapsed" />
+        </StackPanel>
+        <StackPanel Grid.Row="4" Orientation="Horizontal">
+            <Button x:Name="MeterToggle" Content="HIDE METER" Click="OnMeterToggleClick" Margin="0,0,8,0" />
+            <Button x:Name="LockToggle" Content="UNLOCK POSITION" Click="OnLockToggleClick" />
+        </StackPanel>
+    </Grid>
+</Window>
