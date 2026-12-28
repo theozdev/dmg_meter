@@ -5,8 +5,9 @@ A compact Windows overlay for EVE Online combat logs. Damage Meter follows one c
 ## Install and run
 
 1. Download the Windows x64 ZIP from [Releases](https://github.com/theozdev/dmg_meter/releases).
-2. Extract the entire archive and run `DamageMeter.App.exe`.
-3. Start EVE Online, select a running character in the settings window, and switch to that character's client.
+2. Install the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) if it is not already installed.
+3. Extract the entire archive and run `DamageMeter.exe`.
+4. Start EVE Online, select a running character in the settings window, and switch to that character's client.
 
 Enable game-message logging in EVE so the app can read combat events. Windowed or borderless mode may be necessary for the overlay to appear above the game.
 
@@ -71,7 +72,7 @@ For a framework-dependent Windows build, run:
 dotnet publish src/DamageMeter.App/DamageMeter.App.csproj -c Release -r win-x64 --self-contained false
 ```
 
-That build requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) on the destination computer. The published 0.0.1 alpha was built for .NET 9 and includes its runtime; this source targets .NET 10 for future builds.
+The published build requires the .NET 10 Desktop Runtime on the destination computer.
 
 Some replay tests use private combat logs that are not included in the repository. Those tests are reported as skipped when the corresponding logs are unavailable. The WPF tests require a Windows desktop session.
 

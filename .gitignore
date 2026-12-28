@@ -17,6 +17,7 @@ coverage.*
 .idea/
 .codex/
 .agents/
+/PLAN.md
 *.user
 *.suo
 *.sln.docstates
